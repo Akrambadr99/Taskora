@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./jsx-runtime-Cltr0gcK.js";var n=e(t(),1);function r(e){let t=(0,n.useRef)(null),r=(0,n.useRef)(null),i=(0,n.useRef)(e);return(0,n.useEffect)(()=>{e?r.current?.focus():i.current&&t.current?.focus(),i.current=e},[e]),{confirmationRef:r,triggerRef:t}}export{r as t};

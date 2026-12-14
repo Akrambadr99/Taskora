@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./jsx-runtime-Cltr0gcK.js";import{r as n}from"./keys-CXk0MdjB.js";import"./index-C9jdVjgs.js";var r=e(t(),1);function i(){let{preferences:e}=n();return(0,r.useSyncExternalStore)(e.subscribe,e.getSnapshot,e.getSnapshot)}export{i as t};
