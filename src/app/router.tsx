@@ -99,4 +99,4 @@ export const appRoutes: RouteObject[] = [
   },
 ]
 
-export const browserRouter = createBrowserRouter(appRoutes)
+export const browserRouter = createBrowserRouter(appRoutes, { basename: import.meta.env.BASE_URL })

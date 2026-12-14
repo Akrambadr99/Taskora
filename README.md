@@ -1,3 +1,34 @@
+# Taskora
+
+Issue boards with keyboard moves, saved table layouts and revision-aware rollback.
+
+**React · TypeScript · Vite** · [Open the independent demo](https://akrambadr99.github.io/Taskora/) · Sample data only
+
+![Move a card without losing your place, desktop](docs/frontend/1360.png)
+
+[Tablet capture](docs/frontend/820.png) · [Mobile capture](docs/frontend/390.png)
+
+## Move a card without losing your place
+
+Open Board. Focus the move menu on Review intermittent restart incidents. Press Down and verify the same control stays focused in Investigating.
+
+## My earlier contribution
+
+I implemented pointer moves, a command palette and density controls. The board queries reconcile optimistic changes by revision, so an old rejection cannot undo a newer edit. See 72436a5 · ce42b48 · 69e59aa in the repository history.
+
+## Interface improvements
+
+A move can remount a card. The board tracks identity across renders and adds success and rejection tests. Returning to the moved control supports a second keyboard action.
+
+
+Changed files: src/app/pages/BoardPage.tsx, src/app/pages/BoardPage.test.tsx.
+
+## Reproduce the browser checks
+
+Use the setup instructions below and run the development server at the repository root. Install Chromium with `npx playwright install chromium`. Run `node portfolio-check.cjs http://localhost:5173` with your development origin. The hosted build uses a separate Vite base path. The keyboard checks cover 390, 820 and 1360 px in Chromium. They do not certify screen reader support. Portfolio changes were developed with AI assistance.
+
+---
+
 <p align="center">
   <img src="docs/media/taskora-banner.svg" alt="Taskora — Bring every moving part into focus." width="100%">
 </p>

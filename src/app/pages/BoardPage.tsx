@@ -27,6 +27,8 @@ export function BoardPage() {
   const [dragTargetStatusId, setDragTargetStatusId] =
     useState<WorkflowStatusId | null>(null)
   const [dragFocusIssueId, setDragFocusIssueId] = useState<Issue['id'] | null>(null)
+  const selectRefs = useRef(new Map<Issue['id'], HTMLSelectElement>())
+  const pendingSelect = useRef<Issue['id'] | null>(null)
   const dragHandleRefs = useRef(new Map<Issue['id'], HTMLButtonElement>())
   const metadata = useBoardMetadata()
   const requestedProjectId = searchParams.get('project')
@@ -42,6 +44,17 @@ export function BoardPage() {
     [issues.data],
   )
   const totalIssues = issues.data?.pages[0]?.totalItems ?? 0
+
+  useEffect(() => {
+    const id = pendingSelect.current
+    if (id === null || moveIssue.isPending) return
+    pendingSelect.current = null
+    // The card may have moved columns or rolled back. Respect deliberate focus changes.
+    const target = selectRefs.current.get(id)
+    if (target && !target.disabled && document.activeElement === document.body) {
+      target.focus()
+    }
+  }, [loadedIssues, moveIssue.isPending])
 
   useEffect(() => {
     if (dragFocusIssueId === null || moveIssue.isPending) return
@@ -119,6 +132,7 @@ export function BoardPage() {
     issue: Issue,
     event: ChangeEvent<HTMLSelectElement>,
   ): void => {
+    pendingSelect.current = issue.id
     moveToStatus(
       issue,
       parseStatusId(
@@ -314,6 +328,10 @@ export function BoardPage() {
                               <span>Move {issue.title}</span>
                               <select
                                 aria-describedby="board-move-instructions"
+                                ref={(element) => {
+                                  if (element) selectRefs.current.set(issue.id, element)
+                                  else selectRefs.current.delete(issue.id)
+                                }}
                                 value={issue.statusId}
                                 disabled={!canMove || isMoving || moveIssue.isPending}
                                 onChange={(event) => {

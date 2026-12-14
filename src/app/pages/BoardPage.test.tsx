@@ -119,6 +119,11 @@ describe('BoardPage', () => {
         'Close the device telemetry coverage gap moved to Resolved.',
       ),
     ).toBeVisible()
+    await waitFor(() => {
+      expect(within(getColumn('Resolved')).getByRole('combobox', {
+        name: 'Move Close the device telemetry coverage gap',
+      })).toHaveFocus()
+    })
     expect(
       within(getColumn('Resolved')).getByText(
         'Close the device telemetry coverage gap',
@@ -240,8 +245,12 @@ describe('BoardPage', () => {
         'Close the device telemetry coverage gap',
       ),
     ).toBeVisible()
-    expect(moveControl).toHaveValue(
-      within(moveControl)
+    const restoredSelect = within(getColumn('Investigating')).getByRole('combobox', {
+      name: 'Move Close the device telemetry coverage gap',
+    })
+    await waitFor(() => expect(restoredSelect).toHaveFocus())
+    expect(restoredSelect).toHaveValue(
+      within(restoredSelect)
         .getByRole('option', { name: 'Investigating' })
         .getAttribute('value'),
     )
