@@ -117,6 +117,7 @@ export function AppShell() {
           <NotificationCenter />
           <div
             className="user-summary"
+            role="group"
             aria-label={`Signed in as ${session.user.displayName}`}
           >
             <span className="user-summary__avatar" aria-hidden="true">
