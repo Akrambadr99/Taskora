@@ -20,11 +20,11 @@ module.exports = async function check(page, base, n, dir) {
         { exact: true },
       )
       .waitFor();
-    assert(await sel.evaluate((e) => e === document.activeElement));
+    assert(await sel.evaluate((e) => e === globalThis.document.activeElement));
 
     await page.waitForTimeout(450);
     const extent = await page.evaluate(
-      () => document.documentElement.scrollWidth,
+      () => globalThis.document.documentElement.scrollWidth,
     );
     await page.screenshot({
       path: dir + "/" + n + "-" + width + ".png",
